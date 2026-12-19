@@ -570,4 +570,39 @@ async function refreshWebsite() {
 /* Start website */
 
 async function startWebsite() {
-  
+  try {
+    $("mode").textContent = "CONNECTING...";
+
+    await ensureLogin();
+    await refreshWebsite();
+
+    $("mode").textContent = "LIVE DATABASE";
+
+  } catch (error) {
+    console.error("Supabase connection error:", error);
+
+    $("mode").textContent = "CONNECTION ERROR";
+
+    showMessage(
+      "Unable to connect to the database. Please refresh the page or try again later.",
+      "#b84e5d"
+    );
+  }
+}
+
+startWebsite();
+
+/* Refresh displayed figures periodically */
+
+setInterval(() => {
+  if (document.visibilityState === "visible") {
+    refreshWebsite().catch(error => {
+      console.error("Refresh error:", error);
+    });
+  }
+}, 30000);
+
+</script>
+
+</body>
+</html>
