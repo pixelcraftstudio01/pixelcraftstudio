@@ -1,1345 +1,443 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>To My Chandu ❤️</title>
-
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            --burgundy: #641E32;
-            --blush: #F5DDE3;
-            --ivory: #FFF9F5;
-            --gold: #D4AF75;
-            --rose: #E8A0B0;
-            --text: #51323B;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: var(--ivory);
-            color: var(--text);
-            overflow-x: hidden;
-        }
-
-        button {
-            font-family: inherit;
-            cursor: pointer;
-            border: none;
-        }
-
-        .section {
-            min-height: 100vh;
-            padding: 100px 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 900px;
-            margin: auto;
-            position: relative;
-            z-index: 2;
-        }
-
-        h1, h2 {
-            font-family: 'Playfair Display', serif;
-            color: var(--burgundy);
-            font-weight: 500;
-        }
-
-        h2 {
-            font-size: clamp(2rem, 5vw, 3.2rem);
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        p {
-            font-size: 1rem;
-            line-height: 1.9;
-            margin-bottom: 18px;
-        }
-
-        .subtitle {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.4rem;
-            font-style: italic;
-            text-align: center;
-            color: #986C78;
-            margin-bottom: 35px;
-        }
-
-        .gold-line {
-            width: 65px;
-            height: 2px;
-            background: var(--gold);
-            margin: 25px auto;
-        }
-
-        .card {
-            background: rgba(255, 255, 255, 0.75);
-            border: 1px solid rgba(212, 175, 117, 0.3);
-            border-radius: 18px;
-            padding: 35px;
-            box-shadow: 0 12px 40px rgba(100, 30, 50, 0.06);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 18px 45px rgba(100, 30, 50, 0.1);
-        }
-
-        .primary-btn {
-            display: inline-block;
-            padding: 16px 32px;
-            border-radius: 50px;
-            background: var(--burgundy);
-            color: white;
-            font-size: 0.9rem;
-            letter-spacing: 0.5px;
-            transition: all 0.3s ease;
-        }
-
-        .primary-btn:hover {
-            background: #842A43;
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(100, 30, 50, 0.2);
-        }
-
-        /* Floating hearts */
-
-        .floating-hearts {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            overflow: hidden;
-            z-index: 1;
-        }
-
-        .heart {
-            position: absolute;
-            bottom: -50px;
-            color: rgba(232, 160, 176, 0.35);
-            animation: floatUp linear infinite;
-        }
-
-        @keyframes floatUp {
-            0% {
-                transform: translateY(0) rotate(0deg);
-                opacity: 0;
-            }
-
-            15% {
-                opacity: 0.7;
-            }
-
-            85% {
-                opacity: 0.5;
-            }
-
-            100% {
-                transform: translateY(-110vh) rotate(40deg);
-                opacity: 0;
-            }
-        }
-
-        /* Welcome */
-
-        #welcome {
-            background:
-                radial-gradient(circle at 20% 20%, #FFF1F4, transparent 45%),
-                radial-gradient(circle at 80% 80%, #F5DDE3, transparent 45%),
-                var(--ivory);
-            text-align: center;
-        }
-
-        .welcome-content {
-            max-width: 750px;
-        }
-
-        .welcome-heart {
-            font-size: 4rem;
-            display: inline-block;
-            animation: heartbeat 2s infinite;
-            margin-bottom: 20px;
-        }
-
-        @keyframes heartbeat {
-            0%, 100% {
-                transform: scale(1);
-            }
-
-            50% {
-                transform: scale(1.12);
-            }
-        }
-
-        .welcome-title {
-            font-size: clamp(3rem, 8vw, 5rem);
-            margin-bottom: 25px;
-        }
-
-        .welcome-message {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.7rem;
-            margin-bottom: 15px;
-        }
-
-        .welcome-small {
-            font-size: 0.9rem;
-            color: #986C78;
-            margin-bottom: 40px;
-        }
-
-        /* Letter */
-
-        .letter {
-            background: linear-gradient(135deg, #FFFFFF, #FFF5F7);
-            border-left: 3px solid var(--gold);
-        }
-
-        .letter p {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.3rem;
-        }
-
-        /* Discovery cards */
-
-        .discovery-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-        }
-
-        .discovery-card {
-            text-align: center;
-            padding: 30px 20px;
-        }
-
-        .discovery-icon {
-            font-size: 2rem;
-            margin-bottom: 15px;
-        }
-
-        .discovery-card p {
-            font-size: 0.95rem;
-        }
-
-        /* Relationship cards */
-
-        .relationship-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-        }
-
-        .relationship-card h3 {
-            font-family: 'Playfair Display', serif;
-            color: var(--burgundy);
-            font-size: 1.25rem;
-            margin-bottom: 15px;
-        }
-
-        .relationship-card p {
-            font-size: 0.95rem;
-        }
-
-        /* Promise */
-
-        .promise-card {
-            background: linear-gradient(135deg, #FFF9F5, #FCEEF1);
-            border: 1px solid rgba(212, 175, 117, 0.4);
-            border-radius: 18px;
-            padding: 45px;
-        }
-
-        .promise-card p {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.3rem;
-        }
-
-        /* Proposal */
-
-        #proposal {
-            background:
-                radial-gradient(circle at 15% 20%, rgba(212, 175, 117, 0.12), transparent 35%),
-                radial-gradient(circle at 85% 80%, rgba(232, 160, 176, 0.12), transparent 35%),
-                var(--burgundy);
-            color: var(--ivory);
-            text-align: center;
-        }
-
-        #proposal h2 {
-            color: var(--ivory);
-        }
-
-        #proposal .subtitle {
-            color: var(--gold);
-        }
-
-        #proposal p {
-            color: #F5DDE3;
-        }
-
-        .proposal-heart {
-            font-size: 3.5rem;
-            margin-bottom: 25px;
-            animation: heartbeat 2s infinite;
-        }
-
-        .proposal-question {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(1.8rem, 5vw, 3rem);
-            line-height: 1.5;
-            margin: 35px 0;
-            color: #FFF9F5;
-        }
-
-        .proposal-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
-            margin-top: 40px;
-        }
-
-        .yes-btn {
-            background: var(--gold);
-            color: var(--burgundy);
-            padding: 17px 32px;
-            border-radius: 50px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
-
-        .yes-btn:hover {
-            background: #E5C895;
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(212, 175, 117, 0.3);
-        }
-
-        .no-btn {
-            background: transparent;
-            border: 1px solid rgba(255, 249, 245, 0.6);
-            color: var(--ivory);
-            padding: 17px 32px;
-            border-radius: 50px;
-            transition: all 0.3s ease;
-        }
-
-        .no-btn:hover {
-            background: rgba(255, 255, 255, 0.1);
-        }
-
-        #responseStatus {
-            margin-top: 20px;
-            font-size: 0.9rem;
-            color: var(--gold);
-        }
-
-        /* Response screens */
-
-        .response-screen {
-            display: none;
-            min-height: 100vh;
-            padding: 40px 20px;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            background:
-                radial-gradient(circle at 20% 20%, #FFF1F4, transparent 45%),
-                var(--ivory);
-            overflow: hidden;
-        }
-
-        .response-screen.active {
-            display: flex;
-            animation: fadeIn 1s ease;
-        }
-
-        .response-content {
-            max-width: 750px;
-            position: relative;
-            z-index: 2;
-        }
-
-        .response-content h1 {
-            font-size: clamp(2.3rem, 6vw, 4rem);
-            margin-bottom: 30px;
-            animation: revealTitle 1.2s ease forwards;
-        }
-
-        .response-content p {
-            font-size: 1.05rem;
-        }
-
-        .response-heart {
-            font-size: 4rem;
-            margin-bottom: 25px;
-            animation: heartBeat 1.5s ease-in-out infinite;
-        }
-
-        @keyframes revealTitle {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes heartBeat {
-            0%, 100% {
-                transform: scale(1);
-            }
-
-            25% {
-                transform: scale(1.15);
-            }
-
-            50% {
-                transform: scale(1);
-            }
-
-            75% {
-                transform: scale(1.1);
-            }
-        }
-
-        /* Confetti */
-
-        .confetti {
-            position: fixed;
-            top: -20px;
-            width: 8px;
-            height: 12px;
-            pointer-events: none;
-            z-index: 9999;
-            animation: confettiFall 3s linear forwards;
-        }
-
-        @keyframes confettiFall {
-            to {
-                transform: translateY(110vh) rotate(720deg);
-                opacity: 0;
-            }
-        }
-
-        /* Heart burst */
-
-        .heart-burst {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            font-size: 40px;
-            pointer-events: none;
-            z-index: 9999;
-            animation: burst 1.5s ease-out forwards;
-        }
-
-        @keyframes burst {
-            0% {
-                opacity: 1;
-                transform: translate(-50%, -50%) scale(0.2);
-            }
-
-            100% {
-                opacity: 0;
-                transform:
-                    translate(
-                        calc(-50% + var(--x)),
-                        calc(-50% + var(--y))
-                    )
-                    scale(1.5);
-            }
-        }
-
-        /* Footer */
-
-        footer {
-            background: var(--ivory);
-            text-align: center;
-            padding: 30px 20px;
-            color: #986C78;
-            font-size: 0.85rem;
-        }
-
-        /* Scroll animation */
-
-        .fade-in {
-            opacity: 0;
-            transform: translateY(25px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
-        }
-
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        @media (max-width: 650px) {
-            .section {
-                padding: 80px 18px;
-            }
-
-            .card {
-                padding: 25px;
-            }
-
-            .discovery-grid,
-            .relationship-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .welcome-title {
-                font-size: 3.2rem;
-            }
-
-            .welcome-message {
-                font-size: 1.4rem;
-            }
-
-            .letter p,
-            .promise-card p {
-                font-size: 1.15rem;
-            }
-
-            .proposal-buttons {
-                flex-direction: column;
-                align-items: stretch;
-            }
-
-            .proposal-buttons button {
-                width: 100%;
-            }
-
-            .promise-card {
-                padding: 28px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-                scroll-behavior: auto !important;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101d35">
+<title>CLAT Justice 2027 | Every Aspirant Matters</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+ --navy:#101d35;
+ --navy2:#1c304d;
+ --gold:#d9c49c;
+ --cream:#f7f6f2;
+ --green:#16845b;
+ --red:#b84e5d;
+ --text:#29364a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:"DM Sans",sans-serif;background:var(--cream);color:var(--text)}
+header{height:76px;background:white;display:flex;align-items:center;justify-content:space-between;padding:0 7%;position:sticky;top:0;z-index:10;border-bottom:1px solid #eee}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:42px;height:42px;background:var(--navy);color:white;display:grid;place-items:center;border-radius:8px;font-weight:800}
+.brand h3{font:800 14px Manrope;color:var(--navy);letter-spacing:1px}
+.brand small{font-size:9px;color:#89919d;letter-spacing:1.5px}
+nav{display:flex;gap:25px}
+nav a{font-size:12px;text-decoration:none;color:#536074;font-weight:700}
+.nav-btn{background:var(--navy);color:white;padding:13px 17px;text-decoration:none;font-size:10px;font-weight:800}
+.hero{background:var(--navy);color:white;padding:85px 9%;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;min-height:530px}
+.eyebrow,.kicker{font-size:10px;letter-spacing:2px;font-weight:800;color:var(--gold)}
+.hero h1{font:800 clamp(45px,6vw,76px)/1.08 Manrope;letter-spacing:-3px;margin:27px 0}
+.hero h1 span{color:var(--gold)}
+.hero-description{max-width:480px;color:#c4cedc;font-size:14px;line-height:1.9}
+.primary-btn{display:inline-block;background:var(--gold);color:var(--navy);padding:16px 22px;text-decoration:none;font-size:11px;font-weight:800;margin-top:27px}
+.note{font-size:10px;color:#aab8c9;line-height:1.7;margin-top:24px}
+.seal{width:235px;height:235px;border:1px solid var(--gold);outline:1px solid #8b7857;outline-offset:10px;border-radius:50%;background:var(--navy2);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:auto}
+.seal small{color:var(--gold);font-size:9px;letter-spacing:2px}
+.seal h2{font:800 42px Manrope;text-align:center;margin:16px 0;line-height:1}
+.seal h2 span{color:var(--gold)}
+.seal-caption{text-align:center;font-size:10px;color:#c6d0dd;letter-spacing:2px;margin-top:35px}
+.hero-bottom{background:var(--navy);border-top:1px solid #ffffff22;padding:18px 9%;display:flex;justify-content:space-between;color:#aab8c9;font-size:9px;letter-spacing:1.4px}
+.stats{background:white;padding:42px 9%}
+.section-label{font-size:10px;letter-spacing:2px;font-weight:800;color:#637084;margin-bottom:20px}
+.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#24a476;margin-right:8px}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #e6e5df}
+.stat{padding:25px;border-right:1px solid #e6e5df}
+.stat:last-child{border:0}
+.stat h4{font-size:10px;letter-spacing:1.5px;color:#687587}
+.stat strong{display:block;font:800 43px Manrope;color:var(--navy);margin:12px 0 5px}
+.stat p{font-size:10px;color:#89919d}
+.support h4{color:var(--green)}
+.oppose h4{color:var(--red)}
+.progress{height:9px;background:#eee;border-radius:10px;display:flex;overflow:hidden;margin-top:25px}
+#supportBar{background:var(--green);width:0}
+#opposeBar{background:var(--red);width:0}
+.count-note{font-size:10px;color:#9299a4;margin-top:13px;line-height:1.7}
+.section{padding:85px 9%}
+.voting{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:start}
+.section-heading h2{font:800 52px/1.1 Manrope;color:var(--navy);letter-spacing:-2px;margin:22px 0}
+.section-heading h2 span{color:#a88753}
+.section-heading p{font-size:13px;line-height:1.9;color:#778291}
+.form-card{background:white;padding:34px;border:1px solid #e8e6df;box-shadow:0 15px 45px #1729430c}
+.form-card h3{font-size:11px;letter-spacing:2px;border-bottom:1px solid #eee;padding-bottom:20px;margin-bottom:22px}
+.field{margin-bottom:20px}
+.field label{display:block;font-size:10px;font-weight:800;letter-spacing:1px;margin-bottom:9px}
+.field input,.field textarea{width:100%;padding:14px;border:1px solid #e2e4e3;background:#fbfbfa;font:12px "DM Sans";outline:none;border-radius:2px}
+.field input:focus,.field textarea:focus{border-color:#b99d6c}
+.field textarea{resize:vertical;line-height:1.7}
+.vote-options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vote-option{display:flex;gap:10px;padding:16px 12px;border:1px solid #e4e5e2;cursor:pointer;align-items:flex-start}
+.vote-option input{accent-color:var(--navy);margin-top:3px}
+.vote-option strong{font-size:11px}
+.vote-option p{font-size:10px;color:#89919d;line-height:1.6;margin-top:7px}
+.support-option{border-left:3px solid var(--green)}
+.support-option strong{color:var(--green)}
+.oppose-option{border-left:3px solid var(--red)}
+.oppose-option strong{color:var(--red)}
+#opinionBox{background:#faf9f6;border:1px solid #ece9e0;padding:20px;margin-top:22px}
+#opinionBox[hidden]{display:none}
+#opinionBox label{font-size:10px;font-weight:800;letter-spacing:1px;display:block;margin-bottom:10px}
+#characterCount{font-size:9px;color:#89919d;display:block;text-align:right;margin-top:6px}
+.consent{display:flex;gap:9px;font-size:10px;line-height:1.7;color:#697587;margin:22px 0}
+.consent input{accent-color:var(--navy);margin-top:3px}
+.submit-button{width:100%;padding:17px;background:var(--navy);color:white;border:0;font-size:11px;font-weight:800;cursor:pointer}
+.submit-button:disabled{opacity:.55;cursor:not-allowed}
+#message{font-size:11px;margin-top:12px;line-height:1.6}
+.opinions{background:white}
+.opinion-wall{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:35px}
+.opinion-card{padding:24px;border:1px solid #e7e6e0;background:white;overflow-wrap:anywhere}
+.opinion-meta{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.opinion-person{font:700 13px Manrope;color:var(--navy)}
+.opinion-city{font-size:10px;color:#89919d}
+.badge{font-size:8px;padding:6px 9px;font-weight:800;white-space:nowrap}
+.badge.support{color:var(--green);background:#eaf5ef}
+.badge.oppose{color:var(--red);background:#fbefef}
+.opinion-text{font-size:12px;color:#637083;line-height:1.8;margin-top:17px;white-space:pre-wrap}
+.opinion-date{font-size:9px;color:#a0a7b0;margin-top:13px}
+.empty{grid-column:1/-1;text-align:center;padding:35px;color:#89919d;background:#faf9f6;font-size:12px}
+.more-button{display:block;margin:25px auto 0;padding:12px 20px;background:white;border:1px solid #ddd;cursor:pointer}
+.closing{background:var(--navy);color:white;text-align:center;padding:65px 20px}
+.closing h2{font:800 38px/1.2 Manrope}
+.closing p{color:var(--gold);letter-spacing:2px;font-size:10px;margin:20px 0}
+.closing a{display:inline-block;background:var(--gold);color:var(--navy);padding:15px 22px;text-decoration:none;font-size:10px;font-weight:800}
+footer{text-align:center;padding:35px 8%;background:white}
+footer h3{font:800 14px Manrope;color:var(--navy);letter-spacing:2px}
+footer p{font-size:11px;color:#687587;margin:10px 0}
+footer small{font-size:9px;color:#9299a4;line-height:1.7}
+@media(max-width:800px){
+ nav{display:none}
+ .hero{grid-template-columns:1fr;padding:65px 7%}
+ .hero-art{margin-top:35px}
+ .voting{grid-template-columns:1fr;gap:30px}
+}
+@media(max-width:550px){
+ header{padding:0 4%;height:68px}
+ .brand h3{font-size:11px}
+ .nav-btn{font-size:9px;padding:11px}
+ .hero h1{font-size:44px}
+ .hero-bottom{font-size:7px;gap:10px}
+ .stats-grid{grid-template-columns:1fr 1fr}
+ .stat{padding:17px 12px;border-bottom:1px solid #eee}
+ .stat:last-child{grid-column:1/-1;border:0}
+ .stat strong{font-size:34px}
+ .section{padding:65px 5%}
+ .section-heading h2{font-size:43px}
+ .form-card{padding:22px 15px}
+ .vote-options,.opinion-wall{grid-template-columns:1fr}
+ .closing h2{font-size:30px}
+}
+</style>
 </head>
 
 <body>
 
-    <div class="floating-hearts" id="floatingHearts"></div>
-    <!-- SECTION 1: WELCOME -->
-
-    <section class="section" id="welcome">
-        <div class="container welcome-content fade-in">
-
-            <div class="welcome-heart">❤️</div>
-
-            <h1 class="welcome-title">Hey Chandu</h1>
-
-            <p class="welcome-message">
-                Someone has something special to tell you...
-            </p>
-
-            <p class="welcome-small">
-                Made with a little courage and a lot of sincerity, just for you.
-            </p>
-
-            <button class="primary-btn" onclick="openSurprise()">
-                Open Your Surprise
-            </button>
-
-        </div>
-    </section>
-
-    <!-- SECTION 2: TODAY -->
-
-    <section class="section" id="today">
-        <div class="container fade-in">
-
-            <h2>Today Was the Beginning of Something New</h2>
-
-            <div class="gold-line"></div>
-
-            <div class="card letter">
-
-                <p>Hey Chandini,</p>
-
-                <p>
-                    We only met today, but I really enjoyed getting to know you.
-                </p>
-
-                <p>
-                    Sometimes, even a short conversation can make you curious
-                    about someone and leave you wanting to know more about them.
-                </p>
-
-                <p>That's exactly how I feel about you.</p>
-
-                <p>
-                    I don't want to rush anything or make big promises before
-                    we have truly gotten to know each other.
-                </p>
-
-                <p>
-                    I just wanted to tell you that meeting you made me smile,
-                    and I would love to get to know you better.
-                </p>
-
-                <p>
-                    And yes, I already have a cute nickname for you...
-                    <strong>Chandu ❤️</strong>
-                </p>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION 3: GETTING TO KNOW HER -->
-
-    <section class="section" id="discover">
-        <div class="container fade-in">
-
-            <h2>Things That Made Me Curious About You</h2>
-
-            <p class="subtitle">
-                There is still so much I would love to discover.
-            </p>
-
-            <div class="discovery-grid">
-
-                <div class="card discovery-card">
-                    <div class="discovery-icon">✨</div>
-
-                    <p>
-                        What makes you happy, what makes you laugh,
-                        and what makes your day special.
-                    </p>
-                </div>
-
-                <div class="card discovery-card">
-                    <div class="discovery-icon">🎵</div>
-
-                    <p>
-                        Your favorite songs, favorite places,
-                        and little things you enjoy.
-                    </p>
-                </div>
-
-                <div class="card discovery-card">
-                    <div class="discovery-icon">🌷</div>
-
-                    <p>
-                        Your dreams, your goals, and the things
-                        that matter most to you.
-                    </p>
-                </div>
-
-                <div class="card discovery-card">
-                    <div class="discovery-icon">💌</div>
-
-                    <p>
-                        Who you really are, one conversation
-                        and one smile at a time.
-                    </p>
-                </div>
-
-            </div>
-
-            <div class="gold-line"></div>
-
-            <p style="text-align:center; max-width:700px; margin:30px auto 0;">
-                I may not know everything about you yet, but I would genuinely
-                love to discover more about you. I don't want to assume anything.
-                I want to discover who you really are, one conversation at a time.
-            </p>
-
-        </div>
-    </section>
-
-    <!-- SECTION 4: RELATIONSHIP HOPES -->
-
-    <section class="section" id="relationship">
-        <div class="container fade-in">
-
-            <h2>If We Decide to Give This a Chance...</h2>
-
-            <p class="subtitle">
-                A few things I would genuinely hope for.
-            </p>
-
-            <p style="text-align:center; max-width:700px; margin:0 auto 40px;">
-                I know that we have only just met, so I don't expect us
-                to know everything about each other right now.
-            </p>
-
-            <div class="relationship-grid">
-
-                <div class="card relationship-card">
-
-                    <h3>01. Trust and Loyalty</h3>
-
-                    <p>
-                        I believe trust and loyalty are important in a relationship.
-                        I want us to be honest with each other and build something
-                        where we both feel secure and respected.
-                    </p>
-
-                    <p>
-                        I promise to be loyal to you, and I hope we can give
-                        each other the same commitment.
-                    </p>
-
-                </div>
-
-                <div class="card relationship-card">
-
-                    <h3>02. Time and Effort</h3>
-
-                    <p>
-                        I understand that we both have our own lives,
-                        responsibilities, and priorities.
-                    </p>
-
-                    <p>
-                        I don't expect you to be available all the time.
-                        I just hope that if we start a relationship,
-                        we can both make time for each other.
-                    </p>
-
-                </div>
-
-                <div class="card relationship-card">
-
-                    <h3>03. Long Distance</h3>
-
-                    <p>
-                        I know that long distance can sometimes be challenging.
-                    </p>
-
-                    <p>
-                        But I believe that with trust, communication,
-                        patience, and effort, two people can make it work.
-                    </p>
-
-                    <p>
-                        I would love for us to find our own way of
-                        staying connected, even when we are far apart.
-                    </p>
-
-                </div>
-
-                <div class="card relationship-card">
-
-                    <h3>04. Understanding</h3>
-
-                    <p>
-                        I want us to be comfortable sharing our thoughts
-                        and feelings.
-                    </p>
-
-                    <p>
-                        I want us to listen to each other, respect each
-                        other's boundaries, and handle misunderstandings
-                        with patience.
-                    </p>
-
-                    <p>
-                        I hope we can be ourselves around each other
-                        without feeling judged.
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-    </section>
-
-    <!-- SECTION 5: HONESTY ABOUT THE PAST -->
-
-    <section class="section" id="past">
-        <div class="container fade-in">
-
-            <h2>You Can Always Be Honest With Me</h2>
-
-            <p class="subtitle">
-                Your past does not change your worth.
-            </p>
-
-            <div class="card letter">
-
-                <p>
-                    Chandu, I want you to know that I respect your past.
-                </p>
-
-                <p>
-                    Whether you have been in a relationship before,
-                    have kissed someone, or have had other experiences,
-                    I don't want you to feel judged by me.
-                </p>
-
-                <p>
-                    Your past is your own, and it doesn't change your worth
-                    as a person.
-                </p>
-
-                <p>
-                    I don't expect you to share anything before you feel
-                    comfortable.
-                </p>
-
-                <p>
-                    I just want us to be honest with each other and build
-                    a relationship where we can talk openly.
-                </p>
-
-                <p>
-                    I care about getting to know the person you are today,
-                    and I would love to understand your experiences,
-                    your feelings, and your dreams whenever you choose
-                    to share them.
-                </p>
-
-                <p>
-                    You deserve respect, kindness, and understanding.
-                </p>
-
-            </div>
-
-        </div>
-    </section>
-
-    <!-- SECTION 6: MY FEELINGS -->
-
-    <section class="section" id="feelings">
-        <div class="container fade-in">
-
-            <h2>A Little Honesty From My Heart</h2>
-
-            <div class="gold-line"></div>
-
-            <div class="card">
-
-                <p>
-                    Chandu, I want to be honest with you.
-                </p>
-
-                <p>
-                    I am new to relationships, and there are still many
-                    things I have to learn.
-                </p>
-
-                <p>
-                    I may not always know the perfect thing to say,
-                    but I promise to communicate honestly and make
-                    an effort to understand you.
-                </p>
-
-                <p>
-                    I don't want to rush you or make you feel like
-                    you have to make a decision before you are ready.
-                </p>
-
-                <p>
-                    I want us to enjoy getting to know each other
-                    and see where our connection takes us.
-                </p>
-
-                <p>
-                    If we both feel happy and comfortable with each other,
-                    I would love for us to build something meaningful together.
-                </p>
-
-            </div>
-
-        </div>
-    </section>
-
-    <!-- SECTION 7: MY PROMISE -->
-
-    <section class="section" id="promise">
-        <div class="container fade-in">
-
-            <h2>What I Can Promise You</h2>
-
-            <p class="subtitle">
-                A promise made with sincerity.
-            </p>
-
-            <div class="promise-card">
-
-                <p>
-                    I promise to respect your feelings and your decisions.
-                </p>
-
-                <p>
-                    I promise to be honest with you and to listen
-                    when you need someone to talk to.
-                </p>
-
-                <p>
-                    I promise to respect your boundaries and never
-                    pressure you into anything.
-                </p>
-
-                <p>
-                    I promise to make an effort to understand you,
-                    even when we don't agree.
-                </p>
-
-                <p>
-                    I promise to treat you with kindness,
-                    respect, and loyalty.
-                </p>
-
-                <p>
-                    I know that a relationship takes time,
-                    patience, and effort.
-                </p>
-
-                <p>
-                    I don't promise to be perfect, but I promise
-                    to keep learning and trying to be a better partner.
-                </p>
-
-                <p>
-                    And if your feelings ever change, I hope you will
-                    feel comfortable telling me honestly.
-                </p>
-
-                <p>
-                    I would rather hear the truth from you than have
-                    either of us stay in a relationship where we are unhappy.
-                </p>
-
-                <p>
-                    Your happiness and comfort matter to me.
-                </p>
-
-            </div>
-
-        </div>
-    </section>
-
-    <!-- SECTION 8: FINAL PROPOSAL -->
-
-    <section class="section" id="proposal">
-        <div class="container fade-in">
-
-            <div class="proposal-heart">❤️</div>
-
-            <h2>Chandu, I Have One Little Question...</h2>
-
-            <p class="subtitle">
-                A little courage, a sincere heart, and one special question.
-            </p>
-
-            <div class="gold-line"></div>
-
-            <p>
-                We only met today, but I really enjoyed meeting you.
-            </p>
-
-            <p>
-                I don't know what the future holds, and I don't want to rush anything.
-            </p>
-
-            <p>
-                But I do know that I would love to get to know you better
-                and see where this connection takes us.
-            </p>
-
-            <p>
-                If you feel the same way, I would be really happy
-                to start this journey with you.
-            </p>
-
-            <div class="proposal-question">
-                Chandini, would you like to be my girlfriend
-                and give us a chance to build something beautiful together? ❤️
-            </div>
-
-            <div class="proposal-buttons">
-
-                <button class="yes-btn" onclick="submitResponse('YES')">
-                    YES, LET'S GIVE IT A CHANCE ❤️
-                </button>
-
-                <button class="no-btn" onclick="submitResponse('NO')">
-                    NO, THANK YOU
-                </button>
-
-            </div>
-
-            <p id="responseStatus" aria-live="polite"></p>
-
-        </div>
-    </section>
-
-    <!-- YES RESPONSE -->
-
-    <section class="response-screen" id="yesResponse">
-
-        <div class="response-content">
-
-            <div class="response-heart">❤️</div>
-
-            <h1>YOU JUST MADE ME REALLY HAPPY, CHANDU ❤️</h1>
-
-            <p>
-                Thank you for giving us a chance.
-            </p>
-
-            <p>
-                I know we have only just met, and there is still so much
-                for us to discover about each other.
-            </p>
-
-            <p>
-                I am excited to get to know you better, create beautiful
-                memories, and see where this journey takes us.
-            </p>
-
-            <p>
-                Let's take things one step at a time and make
-                this beginning something special.
-            </p>
-
-            <div class="gold-line"></div>
-
-            <h2>Here's to a Beautiful Beginning ❤️</h2>
-
-            <p>
-                With love and sincerity, just for you.
-            </p>
-
-        </div>
-
-    </section>
-
-    <!-- NO RESPONSE -->
-
-    <section class="response-screen" id="noResponse">
-
-        <div class="response-content">
-
-            <div class="response-heart">🌷</div>
-
-            <h1>Thank You for Being Honest, Chandu ❤️</h1>
-
-            <p>
-                I respect your feelings and your decision.
-            </p>
-
-            <p>
-                I am glad we got to meet, and I hope you have
-                a beautiful day.
-            </p>
-
-            <p>
-                You never have to feel pressured to say yes
-                to something you don't want.
-            </p>
-
-            <div class="gold-line"></div>
-
-            <p>
-                Wishing you happiness and all the best.
-            </p>
-
-        </div>
-
-    </section>
-
-    <footer id="footer">
-        Made with love and a little courage, just for Chandu ❤️
-    </footer>
-    <script>
-
-        /*
-         * FORMSPREE CONFIGURATION
-         *
-         * Replace YOUR_FORMSPREE_ID with your actual Formspree form ID.
-         *
-         * Example:
-         * https://formspree.io/f/abcdwxyz
-         */
-
-        const FORMSPREE_URL = "https://formspree.io/f/meeonbba";
-
-        let responseSubmitted = false;
-
-        // Open the surprise.
-
-        function openSurprise() {
-            document.getElementById("today").scrollIntoView({
-                behavior: "smooth"
-            });
-        }
-
-        // Floating hearts.
-
-        const heartsContainer = document.getElementById("floatingHearts");
-
-        function createHeart() {
-
-            const heart = document.createElement("div");
-
-            heart.className = "heart";
-            heart.innerHTML = "♥";
-
-            heart.style.left = Math.random() * 100 + "%";
-
-            heart.style.fontSize =
-                (12 + Math.random() * 22) + "px";
-
-            heart.style.animationDuration =
-                (8 + Math.random() * 12) + "s";
-
-            heartsContainer.appendChild(heart);
-
-            setTimeout(() => {
-                heart.remove();
-            }, 20000);
-        }
-
-        setInterval(createHeart, 1200);
-
-        // Fade-in animations.
-
-        const observer = new IntersectionObserver((entries) => {
-
-            entries.forEach(entry => {
-
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("visible");
-                }
-
-            });
-
-        }, {
-            threshold: 0.12
-        });
-
-        document.querySelectorAll(".fade-in").forEach(section => {
-            observer.observe(section);
-        });
-
-        // Confetti animation.
-
-        function createConfetti() {
-
-            const symbols = ["♥", "✦", "✧", "♡"];
-
-            for (let i = 0; i < 65; i++) {
-
-                const piece = document.createElement("div");
-
-                piece.className = "confetti";
-
-                piece.innerHTML =
-                    symbols[Math.floor(Math.random() * symbols.length)];
-
-                piece.style.left = Math.random() * 100 + "vw";
-
-                piece.style.fontSize =
-                    (10 + Math.random() * 15) + "px";
-
-                piece.style.color = [
-                    "#D4AF75",
-                    "#E8A0B0",
-                    "#641E32",
-                    "#F5DDE3"
-                ][Math.floor(Math.random() * 4)];
-
-                piece.style.animationDuration =
-                    (2 + Math.random() * 3) + "s";
-
-                document.body.appendChild(piece);
-
-                setTimeout(() => {
-                    piece.remove();
-                }, 5000);
-            }
-        }
-
-        // Heart burst animation.
-
-        function createHeartBurst() {
-
-            const hearts = ["❤️", "💕", "💗", "💖", "💘"];
-
-            for (let i = 0; i < 35; i++) {
-
-                const heart = document.createElement("div");
-
-                heart.className = "heart-burst";
-
-                heart.textContent =
-                    hearts[Math.floor(Math.random() * hearts.length)];
-
-                const angle = Math.random() * Math.PI * 2;
-
-                const distance = 100 + Math.random() * 250;
-
-                heart.style.setProperty(
-                    "--x",
-                    Math.cos(angle) * distance + "px"
-                );
-
-                heart.style.setProperty(
-                    "--y",
-                    Math.sin(angle) * distance + "px"
-                );
-
-                document.body.appendChild(heart);
-
-                setTimeout(() => {
-                    heart.remove();
-                }, 1600);
-            }
-        }
-
-        // Submit response to Formspree.
-
-        async function submitResponse(answer) {
-
-            if (responseSubmitted) {
-                return;
-            }
-
-            const status = document.getElementById("responseStatus");
-
-            const buttons = document.querySelectorAll(
-                ".proposal-buttons button"
-            );
-
-            buttons.forEach(button => {
-                button.disabled = true;
-            });
-
-            status.textContent = "Sending your response...";
-
-            try {
-
-                const response = await fetch(FORMSPREE_URL, {
-
-                    method: "POST",
-
-                    headers: {
-                        "Content-Type": "application/json",
-                        "Accept": "application/json"
-                    },
-
-                    body: JSON.stringify({
-
-                        name: "Chandini",
-
-                        nickname: "Chandu",
-
-                        answer: answer,
-
-                        message: answer === "YES"
-                            ? "She agreed to give the relationship a chance."
-                            : "She politely declined the proposal.",
-
-                        date: new Date().toLocaleString()
-
-                    })
-
-                });
-
-                if (!response.ok) {
-                    throw new Error("Unable to submit response.");
-                }
-
-                responseSubmitted = true;
-
-                if (answer === "YES") {
-                    acceptProposal();
-                } else {
-                    declineProposal();
-                }
-
-            } catch (error) {
-
-                status.textContent =
-                    "Your response could not be sent. Please try again.";
-
-                buttons.forEach(button => {
-                    button.disabled = false;
-                });
-
-            }
-        }
-
-        // YES response.
-
-        function acceptProposal() {
-
-            document.getElementById("proposal").style.display = "none";
-
-            document.getElementById("yesResponse").classList.add("active");
-
-            document.getElementById("footer").style.display = "none";
-
-            window.scrollTo({
-                top: 0,
-                behavior: "smooth"
-            });
-
-            createConfetti();
-
-            createHeartBurst();
-        }
-
-        // NO response.
-
-        function declineProposal() {
-
-            document.getElementById("proposal").style.display = "none";
-
-            document.getElementById("noResponse").classList.add("active");
-
-            document.getElementById("footer").style.display = "none";
-
-            window.scrollTo({
-                top: 0,
-                behavior: "smooth"
-            });
-        }
-
-    </script>
+<header>
+ <div class="brand">
+  <div class="logo">CJ</div>
+  <div><h3>CLAT JUSTICE</h3><small>STUDENT VOICE · 2027</small></div>
+ </div>
+ <nav>
+  <a href="#about">About</a>
+  <a href="#vote">Participate</a>
+  <a href="#opinions">Opinions</a>
+ </nav>
+ <a href="#vote" class="nav-btn">MAKE YOUR VOICE COUNT ↗</a>
+</header>
+
+<section class="hero" id="about">
+ <div>
+  <div class="eyebrow">AN INDEPENDENT STUDENT INITIATIVE</div>
+  <h1>OUR VOICE.<br><span>OUR FUTURE.</span><br>OUR JUSTICE.</h1>
+  <p class="hero-description">A platform for CLAT 2027 aspirants to express their views, raise concerns and seek a fair and transparent response.</p>
+  <a href="#vote" class="primary-btn">SHARE YOUR POSITION →</a>
+  <p class="note">Independent student initiative. Not affiliated with or endorsed by the Consortium of NLUs.</p>
+ </div>
+ <div class="hero-art">
+  <div class="seal">
+   <small>STUDENT VOICE</small>
+   <h2>CLAT<br><span>2027</span></h2>
+   <small>FAIRNESS · TRANSPARENCY</small>
+  </div>
+  <p class="seal-caption">EVERY ASPIRANT MATTERS.</p>
+ </div>
+</section>
+
+<div class="hero-bottom">
+ <span>FAIR EXAMINATION. FAIR OPPORTUNITY.</span>
+ <span>EVERY OPINION MATTERS.</span>
+</div>
+
+<section class="stats">
+ <div class="section-label"><span class="live-dot"></span> COMMUNITY PULSE <span id="mode" style="float:right;font-weight:500;letter-spacing:0">DEMO MODE</span></div>
+ <div class="stats-grid">
+  <div class="stat support"><h4>SUPPORT</h4><strong id="supportCount">0</strong><p>Support re-examination / fair resolution</p></div>
+  <div class="stat oppose"><h4>NON-SUPPORT</h4><strong id="opposeCount">0</strong><p>Do not support re-examination</p></div>
+  <div class="stat"><h4>TOTAL RESPONSES</h4><strong id="totalCount">0</strong><p>Total submissions on this demo</p></div>
+ </div>
+ <div class="progress"><div id="supportBar"></div><div id="opposeBar"></div></div>
+ <p class="count-note">Demo figures are stored only in this browser and are not a verified poll or a count of all CLAT candidates.</p>
+</section>
+
+<section class="section voting" id="vote">
+ <div class="section-heading">
+  <div class="kicker">01 / STUDENT PARTICIPATION</div>
+  <h2>Every voice<br>has a <span>place.</span></h2>
+  <p>Share your position and explain your reasons. Your opinion matters.</p>
+ </div>
+
+ <div class="form-card">
+  <h3>STUDENT RESPONSE FORM</h3>
+  <form id="voteForm">
+   <div class="field">
+    <label for="studentName">YOUR NAME *</label>
+    <input id="studentName" maxlength="80" placeholder="Enter your first name or display name" required>
+   </div>
+   <div class="field">
+    <label for="studentCity">YOUR CITY *</label>
+    <input id="studentCity" maxlength="60" placeholder="Enter your city (not your address)" required>
+   </div>
+   <div class="field">
+    <label>YOUR POSITION *</label>
+    <div class="vote-options">
+     <label class="vote-option support-option">
+      <input type="radio" name="vote" value="support" required>
+      <div><strong>✓ SUPPORT</strong><p>I support re-examination or an appropriate fair resolution.</p></div>
+     </label>
+     <label class="vote-option oppose-option">
+      <input type="radio" name="vote" value="oppose" required>
+      <div><strong>— NON-SUPPORT</strong><p>I do not support re-examination.</p></div>
+     </label>
+    </div>
+   </div>
+
+   <div id="opinionBox" hidden>
+    <div class="field">
+     <label id="opinionLabel" for="studentOpinion">WHY DO YOU SUPPORT? *</label>
+     <textarea id="studentOpinion" minlength="20" maxlength="1200" rows="5" required placeholder="Write your opinion here..."></textarea>
+     <span id="characterCount">0 / 1200 characters</span>
+    </div>
+   </div>
+
+   <label class="consent">
+    <input type="checkbox" id="consent" required>
+    I agree that my display name, city, selected position and opinion may be displayed publicly. I understand that my full legal name and contact details are not requested.
+   </label>
+
+   <button class="submit-button" id="submitButton" type="submit">SUBMIT MY RESPONSE →</button>
+   <p id="message" role="status" aria-live="polite"></p>
+  </form>
+ </div>
+</section>
+
+<section class="section opinions" id="opinions">
+ <div class="section-heading">
+  <div class="kicker">02 / STUDENT OPINION WALL</div>
+  <h2>Student <span>voices.</span></h2>
+  <p>Different views. One platform. Every opinion deserves to be heard.</p>
+ </div>
+ <div class="opinion-wall" id="opinionWall">
+  <p class="empty">No responses yet. Be the first to share your opinion.</p>
+ </div>
+ <button class="more-button" id="loadMore" hidden>LOAD MORE OPINIONS ↓</button>
+</section>
+
+<section class="closing">
+ <h2>Fairness begins<br>with being heard.</h2>
+ <p>OUR VOICE. OUR FUTURE. OUR JUSTICE.</p>
+ <a href="#vote">SHARE YOUR VIEW →</a>
+</section>
+
+<footer>
+ <h3>CLAT JUSTICE 2027</h3>
+ <p>Every Aspirant Matters. Every Voice Deserves to Be Heard.</p>
+ <small>Independent student initiative. Not affiliated with the Consortium of NLUs. Submissions are voluntary and self-reported. Opinions are those of their authors.</small>
+</footer>
+
+<script>
+/*
+  SINGLE-FILE DEMO:
+  This version saves responses in this browser only.
+  For shared live voting across all visitors, connect a
+  database such as Supabase. Do not use browser storage
+  as an official or verified vote count.
+*/
+
+const STORAGE_KEY = "clat_justice_2027_demo";
+const PAGE_SIZE = 8;
+let visibleCount = PAGE_SIZE;
+
+const $ = id => document.getElementById(id);
+
+function getResponses() {
+ try {
+  return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+ } catch {
+  return [];
+ }
+}
+
+function saveResponses(data) {
+ localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function showMessage(text, color) {
+ $("message").textContent = text;
+ $("message").style.color = color || "#687587";
+}
+
+document.querySelectorAll('input[name="vote"]').forEach(input => {
+ input.addEventListener("change", () => {
+  const vote = document.querySelector('input[name="vote"]:checked').value;
+  $("opinionBox").hidden = false;
+  $("opinionLabel").textContent = vote === "support"
+   ? "WHY DO YOU SUPPORT RE-EXAMINATION OR A FAIR RESOLUTION? *"
+   : "WHY DO YOU NOT SUPPORT RE-EXAMINATION? *";
+  $("studentOpinion").placeholder = vote === "support"
+   ? "I support this because..."
+   : "I do not support this because...";
+ });
+});
+
+$("studentOpinion").addEventListener("input", () => {
+ $("characterCount").textContent = $("studentOpinion").value.length + " / 1200 characters";
+});
+
+function updateCounts() {
+ const responses = getResponses();
+ const support = responses.filter(x => x.vote === "support").length;
+ const oppose = responses.filter(x => x.vote === "oppose").length;
+ const total = responses.length;
+
+ $("supportCount").textContent = support.toLocaleString("en-IN");
+ $("opposeCount").textContent = oppose.toLocaleString("en-IN");
+ $("totalCount").textContent = total.toLocaleString("en-IN");
+
+ const percent = total ? support / total * 100 : 0;
+ $("supportBar").style.width = percent + "%";
+ $("opposeBar").style.width = (total ? 100 - percent : 0) + "%";
+}
+
+function makeCard(row) {
+ const card = document.createElement("article");
+ card.className = "opinion-card";
+
+ const meta = document.createElement("div");
+ meta.className = "opinion-meta";
+
+ const person = document.createElement("div");
+ person.className = "opinion-person";
+ person.textContent = row.name;
+
+ const city = document.createElement("span");
+ city.className = "opinion-city";
+ city.textContent = " · " + row.city;
+ person.appendChild(city);
+
+ const badge = document.createElement("span");
+ badge.className = "badge " + row.vote;
+ badge.textContent = row.vote === "support" ? "SUPPORT" : "NON-SUPPORT";
+
+ meta.append(person, badge);
+
+ const opinion = document.createElement("p");
+ opinion.className = "opinion-text";
+ opinion.textContent = row.opinion;
+
+ const date = document.createElement("div");
+ date.className = "opinion-date";
+ date.textContent = new Date(row.date).toLocaleDateString("en-IN");
+
+ card.append(meta, opinion, date);
+ return card;
+}
+
+function renderOpinions() {
+ const wall = $("opinionWall");
+ const responses = getResponses().slice().reverse();
+ wall.replaceChildren();
+
+ if (!responses.length) {
+  const empty = document.createElement("p");
+  empty.className = "empty";
+  empty.textContent = "No responses yet. Be the first to share your opinion.";
+  wall.appendChild(empty);
+  $("loadMore").hidden = true;
+  return;
+ }
+
+ responses.slice(0, visibleCount).forEach(row => {
+  wall.appendChild(makeCard(row));
+ });
+
+ $("loadMore").hidden = visibleCount >= responses.length;
+}
+
+$("loadMore").addEventListener("click", () => {
+ visibleCount += PAGE_SIZE;
+ renderOpinions();
+});
+
+$("voteForm").addEventListener("submit", event => {
+ event.preventDefault();
+
+ const name = $("studentName").value.trim();
+ const city = $("studentCity").value.trim();
+ const vote = document.querySelector('input[name="vote"]:checked')?.value;
+ const opinion = $("studentOpinion").value.trim();
+
+ if (!name || !city || !vote || opinion.length < 20) {
+  showMessage("Please complete all fields. Your opinion must be at least 20 characters.", "#b84e5d");
+  return;
+ }
+
+ if (!$("consent").checked) {
+  showMessage("Please confirm the public display consent.", "#b84e5d");
+  return;
+ }
+
+ const responses = getResponses();
+
+ responses.push({
+  name: name.split(/\s+/)[0],
+  city,
+  vote,
+  opinion,
+  date: new Date().toISOString()
+ });
+
+ try {
+  saveResponses(responses);
+ } catch {
+  showMessage("Could not save your response in this browser.", "#b84e5d");
+  return;
+ }
+
+ visibleCount = Math.max(PAGE_SIZE, visibleCount);
+ updateCounts();
+ renderOpinions();
+
+ $("voteForm").reset();
+ $("opinionBox").hidden = true;
+ $("characterCount").textContent = "0 / 1200 characters";
+
+ showMessage("Your demo response has been saved in this browser. Thank you!", "#16845b");
+ $("opinions").scrollIntoView({behavior:"smooth"});
+});
+
+window.addEventListener("storage", event => {
+ if (event.key === STORAGE_KEY) {
+  updateCounts();
+  renderOpinions();
+ }
+});
+
+updateCounts();
+renderOpinions();
+</script>
 
 </body>
-
 </html>
