@@ -6,7 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101d35">
 <title>CLAT Justice 2027 | Every Aspirant Matters</title>
+
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 :root {
@@ -172,14 +175,32 @@ footer small{font-size:9px;color:#9299a4;line-height:1.7}
 </div>
 
 <section class="stats">
- <div class="section-label"><span class="live-dot"></span> COMMUNITY PULSE <span id="mode" style="float:right;font-weight:500;letter-spacing:0">DEMO MODE</span></div>
- <div class="stats-grid">
-  <div class="stat support"><h4>SUPPORT</h4><strong id="supportCount">0</strong><p>Support re-examination / fair resolution</p></div>
-  <div class="stat oppose"><h4>NON-SUPPORT</h4><strong id="opposeCount">0</strong><p>Do not support re-examination</p></div>
-  <div class="stat"><h4>TOTAL RESPONSES</h4><strong id="totalCount">0</strong><p>Total submissions on this demo</p></div>
+ <div class="section-label">
+  <span class="live-dot"></span> COMMUNITY PULSE
+  <span id="mode" style="float:right;font-weight:500;letter-spacing:0">CONNECTING...</span>
  </div>
- <div class="progress"><div id="supportBar"></div><div id="opposeBar"></div></div>
- <p class="count-note">Demo figures are stored only in this browser and are not a verified poll or a count of all CLAT candidates.</p>
+ <div class="stats-grid">
+  <div class="stat support">
+   <h4>SUPPORT</h4>
+   <strong id="supportCount">0</strong>
+   <p>Support re-examination / fair resolution</p>
+  </div>
+  <div class="stat oppose">
+   <h4>NON-SUPPORT</h4>
+   <strong id="opposeCount">0</strong>
+   <p>Do not support re-examination</p>
+  </div>
+  <div class="stat">
+   <h4>TOTAL RESPONSES</h4>
+   <strong id="totalCount">0</strong>
+   <p>Total student submissions recorded</p>
+  </div>
+ </div>
+ <div class="progress">
+  <div id="supportBar"></div>
+  <div id="opposeBar"></div>
+ </div>
+ <p class="count-note">Figures reflect voluntary, self-reported submissions on this platform. This is not an official CLAT poll.</p>
 </section>
 
 <section class="section voting" id="vote">
@@ -196,27 +217,36 @@ footer small{font-size:9px;color:#9299a4;line-height:1.7}
     <label for="studentName">YOUR NAME *</label>
     <input id="studentName" maxlength="80" placeholder="Enter your first name or display name" required>
    </div>
+
    <div class="field">
     <label for="studentCity">YOUR CITY *</label>
     <input id="studentCity" maxlength="60" placeholder="Enter your city (not your address)" required>
    </div>
+
    <div class="field">
     <label>YOUR POSITION *</label>
     <div class="vote-options">
      <label class="vote-option support-option">
       <input type="radio" name="vote" value="support" required>
-      <div><strong>✓ SUPPORT</strong><p>I support re-examination or an appropriate fair resolution.</p></div>
+      <div>
+       <strong>✓ SUPPORT</strong>
+       <p>I support re-examination or an appropriate fair resolution.</p>
+      </div>
      </label>
+
      <label class="vote-option oppose-option">
       <input type="radio" name="vote" value="oppose" required>
-      <div><strong>— NON-SUPPORT</strong><p>I do not support re-examination.</p></div>
+      <div>
+       <strong>— NON-SUPPORT</strong>
+       <p>I do not support re-examination.</p>
+      </div>
      </label>
     </div>
    </div>
 
    <div id="opinionBox" hidden>
     <div class="field">
-     <label id="opinionLabel" for="studentOpinion">WHY DO YOU SUPPORT? *</label>
+     <label id="opinionLabel" for="studentOpinion">YOUR OPINION *</label>
      <textarea id="studentOpinion" minlength="20" maxlength="1200" rows="5" required placeholder="Write your opinion here..."></textarea>
      <span id="characterCount">0 / 1200 characters</span>
     </div>
@@ -239,9 +269,11 @@ footer small{font-size:9px;color:#9299a4;line-height:1.7}
   <h2>Student <span>voices.</span></h2>
   <p>Different views. One platform. Every opinion deserves to be heard.</p>
  </div>
+
  <div class="opinion-wall" id="opinionWall">
-  <p class="empty">No responses yet. Be the first to share your opinion.</p>
+  <p class="empty">Loading student opinions...</p>
  </div>
+
  <button class="more-button" id="loadMore" hidden>LOAD MORE OPINIONS ↓</button>
 </section>
 
@@ -258,186 +290,284 @@ footer small{font-size:9px;color:#9299a4;line-height:1.7}
 </footer>
 
 <script>
-/*
-  SINGLE-FILE DEMO:
-  This version saves responses in this browser only.
-  For shared live voting across all visitors, connect a
-  database such as Supabase. Do not use browser storage
-  as an official or verified vote count.
-*/
+/* CLAT JUSTICE 2027 - SUPABASE CONNECTION */
 
-const STORAGE_KEY = "clat_justice_2027_demo";
+const SUPABASE_URL = "https://hplnpufwicrvxvgwezfe.supabase.co";
+const SUPABASE_KEY = "sb_publishable_PvbeqGMJAPnAHy2JrSwxgQ_BisX2EFC";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
 const PAGE_SIZE = 8;
 let visibleCount = PAGE_SIZE;
+let publicResponses = [];
+let isSubmitting = false;
 
 const $ = id => document.getElementById(id);
 
-function getResponses() {
- try {
-  return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
- } catch {
-  return [];
- }
+function showMessage(text, color = "#687587") {
+  $("message").textContent = text;
+  $("message").style.color = color;
 }
 
-function saveResponses(data) {
- localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+/* Anonymous student session */
+
+async function ensureLogin() {
+  const { data: { session }, error } = await db.auth.getSession();
+
+  if (error) throw error;
+
+  if (!session) {
+    const { error: signInError } = await db.auth.signInAnonymously();
+
+    if (signInError) throw signInError;
+  }
 }
 
-function showMessage(text, color) {
- $("message").textContent = text;
- $("message").style.color = color || "#687587";
-}
+/* Position selection */
 
 document.querySelectorAll('input[name="vote"]').forEach(input => {
- input.addEventListener("change", () => {
-  const vote = document.querySelector('input[name="vote"]:checked').value;
-  $("opinionBox").hidden = false;
-  $("opinionLabel").textContent = vote === "support"
-   ? "WHY DO YOU SUPPORT RE-EXAMINATION OR A FAIR RESOLUTION? *"
-   : "WHY DO YOU NOT SUPPORT RE-EXAMINATION? *";
-  $("studentOpinion").placeholder = vote === "support"
-   ? "I support this because..."
-   : "I do not support this because...";
- });
+  input.addEventListener("change", () => {
+    const selected = document.querySelector('input[name="vote"]:checked');
+
+    if (!selected) return;
+
+    $("opinionBox").hidden = false;
+
+    $("opinionLabel").textContent =
+      selected.value === "support"
+        ? "WHY DO YOU SUPPORT RE-EXAMINATION OR A FAIR RESOLUTION? *"
+        : "WHY DO YOU NOT SUPPORT RE-EXAMINATION? *";
+
+    $("studentOpinion").placeholder =
+      selected.value === "support"
+        ? "I support this because..."
+        : "I do not support this because...";
+  });
 });
+
+/* Character counter */
 
 $("studentOpinion").addEventListener("input", () => {
- $("characterCount").textContent = $("studentOpinion").value.length + " / 1200 characters";
+  $("characterCount").textContent =
+    $("studentOpinion").value.length + " / 1200 characters";
 });
 
-function updateCounts() {
- const responses = getResponses();
- const support = responses.filter(x => x.vote === "support").length;
- const oppose = responses.filter(x => x.vote === "oppose").length;
- const total = responses.length;
+/* Live counters */
 
- $("supportCount").textContent = support.toLocaleString("en-IN");
- $("opposeCount").textContent = oppose.toLocaleString("en-IN");
- $("totalCount").textContent = total.toLocaleString("en-IN");
+async function updateCounts() {
+  const { data, error } = await db.rpc("get_vote_counts");
 
- const percent = total ? support / total * 100 : 0;
- $("supportBar").style.width = percent + "%";
- $("opposeBar").style.width = (total ? 100 - percent : 0) + "%";
+  if (error) throw error;
+
+  const support = Number(data.support || 0);
+  const oppose = Number(data.oppose || 0);
+  const total = support + oppose;
+
+  $("supportCount").textContent = support.toLocaleString("en-IN");
+  $("opposeCount").textContent = oppose.toLocaleString("en-IN");
+  $("totalCount").textContent = total.toLocaleString("en-IN");
+
+  const supportPercent = total ? (support / total) * 100 : 0;
+
+  $("supportBar").style.width = supportPercent + "%";
+  $("opposeBar").style.width =
+    (total ? 100 - supportPercent : 0) + "%";
 }
+
+/* Opinion cards */
 
 function makeCard(row) {
- const card = document.createElement("article");
- card.className = "opinion-card";
+  const card = document.createElement("article");
+  card.className = "opinion-card";
 
- const meta = document.createElement("div");
- meta.className = "opinion-meta";
+  const meta = document.createElement("div");
+  meta.className = "opinion-meta";
 
- const person = document.createElement("div");
- person.className = "opinion-person";
- person.textContent = row.name;
+  const person = document.createElement("div");
+  person.className = "opinion-person";
+  person.textContent = row.first_name;
 
- const city = document.createElement("span");
- city.className = "opinion-city";
- city.textContent = " · " + row.city;
- person.appendChild(city);
+  const city = document.createElement("span");
+  city.className = "opinion-city";
+  city.textContent = " · " + row.city;
 
- const badge = document.createElement("span");
- badge.className = "badge " + row.vote;
- badge.textContent = row.vote === "support" ? "SUPPORT" : "NON-SUPPORT";
+  person.appendChild(city);
 
- meta.append(person, badge);
+  const badge = document.createElement("span");
+  badge.className = "badge " + row.vote;
+  badge.textContent =
+    row.vote === "support" ? "SUPPORT" : "NON-SUPPORT";
 
- const opinion = document.createElement("p");
- opinion.className = "opinion-text";
- opinion.textContent = row.opinion;
+  meta.append(person, badge);
 
- const date = document.createElement("div");
- date.className = "opinion-date";
- date.textContent = new Date(row.date).toLocaleDateString("en-IN");
+  const opinion = document.createElement("p");
+  opinion.className = "opinion-text";
+  opinion.textContent = row.opinion;
 
- card.append(meta, opinion, date);
- return card;
+  const date = document.createElement("div");
+  date.className = "opinion-date";
+  date.textContent =
+    new Date(row.created_at).toLocaleDateString("en-IN");
+
+  card.append(meta, opinion, date);
+
+  return card;
 }
 
-function renderOpinions() {
- const wall = $("opinionWall");
- const responses = getResponses().slice().reverse();
- wall.replaceChildren();
+/* Public opinion wall */
 
- if (!responses.length) {
-  const empty = document.createElement("p");
-  empty.className = "empty";
-  empty.textContent = "No responses yet. Be the first to share your opinion.";
-  wall.appendChild(empty);
-  $("loadMore").hidden = true;
-  return;
- }
+async function renderOpinions() {
+  const wall = $("opinionWall");
+  wall.replaceChildren();
 
- responses.slice(0, visibleCount).forEach(row => {
-  wall.appendChild(makeCard(row));
- });
+  const { data, error } = await db.rpc("get_public_opinions");
 
- $("loadMore").hidden = visibleCount >= responses.length;
+  if (error) throw error;
+
+  publicResponses = data || [];
+
+  if (publicResponses.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "empty";
+    empty.textContent =
+      "No responses yet. Be the first to share your opinion.";
+
+    wall.appendChild(empty);
+    $("loadMore").hidden = true;
+    return;
+  }
+
+  publicResponses.slice(0, visibleCount).forEach(row => {
+    wall.appendChild(makeCard(row));
+  });
+
+  $("loadMore").hidden =
+    visibleCount >= publicResponses.length;
 }
+
+/* Load more */
 
 $("loadMore").addEventListener("click", () => {
- visibleCount += PAGE_SIZE;
- renderOpinions();
+  visibleCount += PAGE_SIZE;
+
+  renderOpinions().catch(error => {
+    console.error("Opinion loading error:", error);
+  });
 });
 
-$("voteForm").addEventListener("submit", event => {
- event.preventDefault();
+/* Submission */
 
- const name = $("studentName").value.trim();
- const city = $("studentCity").value.trim();
- const vote = document.querySelector('input[name="vote"]:checked')?.value;
- const opinion = $("studentOpinion").value.trim();
+$("voteForm").addEventListener("submit", async event => {
+  event.preventDefault();
 
- if (!name || !city || !vote || opinion.length < 20) {
-  showMessage("Please complete all fields. Your opinion must be at least 20 characters.", "#b84e5d");
-  return;
- }
+  if (isSubmitting) return;
 
- if (!$("consent").checked) {
-  showMessage("Please confirm the public display consent.", "#b84e5d");
-  return;
- }
+  const name = $("studentName").value.trim();
+  const city = $("studentCity").value.trim();
 
- const responses = getResponses();
+  const selectedVote =
+    document.querySelector('input[name="vote"]:checked');
 
- responses.push({
-  name: name.split(/\s+/)[0],
-  city,
-  vote,
-  opinion,
-  date: new Date().toISOString()
- });
+  const vote = selectedVote ? selectedVote.value : "";
+  const opinion = $("studentOpinion").value.trim();
 
- try {
-  saveResponses(responses);
- } catch {
-  showMessage("Could not save your response in this browser.", "#b84e5d");
-  return;
- }
+  if (!name || !city || !vote || opinion.length < 20) {
+    showMessage(
+      "Please complete all fields. Your opinion must be at least 20 characters.",
+      "#b84e5d"
+    );
+    return;
+  }
 
- visibleCount = Math.max(PAGE_SIZE, visibleCount);
- updateCounts();
- renderOpinions();
+  if (name.length > 100 || city.length > 80) {
+    showMessage("Please shorten your name or city.", "#b84e5d");
+    return;
+  }
 
- $("voteForm").reset();
- $("opinionBox").hidden = true;
- $("characterCount").textContent = "0 / 1200 characters";
+  if (!$("consent").checked) {
+    showMessage(
+      "Please confirm the public display consent.",
+      "#b84e5d"
+    );
+    return;
+  }
 
- showMessage("Your demo response has been saved in this browser. Thank you!", "#16845b");
- $("opinions").scrollIntoView({behavior:"smooth"});
+  isSubmitting = true;
+
+  const button = $("submitButton");
+  button.disabled = true;
+  button.textContent = "SUBMITTING...";
+
+  try {
+    await ensureLogin();
+
+    const { error } = await db.rpc("submit_response", {
+      p_name: name,
+      p_city: city,
+      p_vote: vote,
+      p_opinion: opinion
+    });
+
+    if (error) throw error;
+
+    showMessage(
+      "Your response has been submitted successfully. Thank you!",
+      "#16845b"
+    );
+
+    $("voteForm").reset();
+    $("opinionBox").hidden = true;
+    $("characterCount").textContent = "0 / 1200 characters";
+
+    visibleCount = PAGE_SIZE;
+
+    await Promise.all([
+      updateCounts(),
+      renderOpinions()
+    ]);
+
+    $("opinions").scrollIntoView({ behavior: "smooth" });
+
+  } catch (error) {
+    console.error("Submission error:", error);
+
+    const errorMessage = error.message || "Please try again.";
+
+    if (
+      errorMessage.toLowerCase().includes("duplicate key") ||
+      errorMessage.toLowerCase().includes("unique constraint")
+    ) {
+      showMessage(
+        "This anonymous account has already submitted a response.",
+        "#b84e5d"
+      );
+    } else {
+      showMessage(
+        "Submission failed: " + errorMessage,
+        "#b84e5d"
+      );
+    }
+
+  } finally {
+    isSubmitting = false;
+    button.disabled = false;
+    button.textContent = "SUBMIT MY RESPONSE →";
+  }
 });
 
-window.addEventListener("storage", event => {
- if (event.key === STORAGE_KEY) {
-  updateCounts();
-  renderOpinions();
- }
-});
+/* Refresh counters and opinions */
 
-updateCounts();
-renderOpinions();
-</script>
+async function refreshWebsite() {
+  await Promise.all([
+    updateCounts(),
+    renderOpinions()
+  ]);
+}
 
-</body>
-</html>
+/* Start website */
+
+async function startWebsite() {
+  
